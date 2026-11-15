@@ -1,16 +1,20 @@
 # Maintainer: MicLeh <micleh at proton dot me>
 pkgname=bibox-bin
-pkgver=8.4.0
+pkgver=8.6.0
 pkgrel=1
 pkgdesc="Official client for Westermann textbooks"
 arch=('x86_64')
 url="https://www.bibox.schule"
-license=('custom')
+license=('LicenseRef-Westermann')
 # inetutils - prevent /bin/sh: line 1: hostname: command not found
-depends=('org.freedesktop.secrets' 'gtk3' 'ffmpeg' 'pango' 'inetutils')
-source=("${pkgname}-${pkgver}.deb::https://static.bibox2.westermann.de/apps/linux-deb")
+depends=('org.freedesktop.secrets' 'libsecret' 'gtk3' 'ffmpeg' 'pango' 'inetutils')
+# apps/linux-deb always redirects to the newest release; the versioned file
+# behind it stays available, so pin that (reproducible checksum).
+# New version: curl -sI https://static.bibox2.westermann.de/apps/linux-deb | grep -i location
+source=("${pkgname}-${pkgver}.deb::https://static.bibox2.westermann.de/electron/autoUpdate/BiBox%20${pkgver}.deb")
+options=('!debug') # prebuilt Electron app, nothing to debug
 noextract=("${pkgname}-${pkgver}.deb")
-b2sums=('b9b862332d4478cd16fdbc06a0c880e1ae0e979dd70b2891172ce07e4109c7f6dc55e44837ddf34e39a260d4bac69a72b09df30876e9730aeb7bafc39357f5d2')
+b2sums=('eb756cea7dd238f639d3f38d6efad86fb7ca62ee169ce703512fd2de8d4ca8c0c9a79a4fa90aaf3187ef3061ee40a032042f6b0f12c2918478459f4c36cb700b')
 
 prepare() {
     ar x "${pkgname}-${pkgver}.deb"
@@ -42,4 +46,8 @@ EOF
     sed -i 's|Exec=/opt/BiBox/bibox %U|Exec=/usr/bin/bibox %U|g' "${pkgdir}/usr/share/applications/bibox.desktop"
 
     install -Dm644 usr/share/icons/hicolor/1024x1024/apps/bibox.png "${pkgdir}/usr/share/icons/hicolor/1024x1024/apps/bibox.png"
+
+    # Westermann ships no license text of its own; the bundled Electron and
+    # Chromium licenses are the only ones in the .deb.
+    install -Dm644 opt/bibox/LICENSE.electron.txt opt/bibox/LICENSES.chromium.html -t "${pkgdir}/usr/share/licenses/${pkgname}/"
 }
