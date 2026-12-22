@@ -1,6 +1,6 @@
 pkgbase = bibox-bin
 	pkgdesc = Official client for Westermann textbooks
-	pkgver = 8.6.0
+	pkgver = 8.7.0
 	pkgrel = 1
 	url = https://www.bibox.schule
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = bibox-bin
 	depends = ffmpeg
 	depends = pango
 	depends = inetutils
-	noextract = bibox-bin-8.6.0.deb
+	noextract = bibox-bin-8.7.0.deb
 	options = !debug
-	source = bibox-bin-8.6.0.deb::https://static.bibox2.westermann.de/electron/autoUpdate/BiBox%208.6.0.deb
-	b2sums = eb756cea7dd238f639d3f38d6efad86fb7ca62ee169ce703512fd2de8d4ca8c0c9a79a4fa90aaf3187ef3061ee40a032042f6b0f12c2918478459f4c36cb700b
+	source = bibox-bin-8.7.0.deb::https://static.bibox2.westermann.de/electron/autoUpdate/BiBox%208.7.0.deb
+	b2sums = 2b52044b77c0a45cf39f2e3e9ef285dba8f24347a6aa44f321926b3264a61bddd66bea8eabb5dd9832c162d1ae64f5d6656fccff84ef069b18c2a6a959cd4df5
 
 pkgname = bibox-bin

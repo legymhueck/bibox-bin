@@ -1,6 +1,6 @@
 # Maintainer: MicLeh <micleh at proton dot me>
 pkgname=bibox-bin
-pkgver=8.6.0
+pkgver=8.7.0
 pkgrel=1
 pkgdesc="Official client for Westermann textbooks"
 arch=('x86_64')
@@ -14,7 +14,7 @@ depends=('org.freedesktop.secrets' 'libsecret' 'gtk3' 'ffmpeg' 'pango' 'inetutil
 source=("${pkgname}-${pkgver}.deb::https://static.bibox2.westermann.de/electron/autoUpdate/BiBox%20${pkgver}.deb")
 options=('!debug') # prebuilt Electron app, nothing to debug
 noextract=("${pkgname}-${pkgver}.deb")
-b2sums=('eb756cea7dd238f639d3f38d6efad86fb7ca62ee169ce703512fd2de8d4ca8c0c9a79a4fa90aaf3187ef3061ee40a032042f6b0f12c2918478459f4c36cb700b')
+b2sums=('2b52044b77c0a45cf39f2e3e9ef285dba8f24347a6aa44f321926b3264a61bddd66bea8eabb5dd9832c162d1ae64f5d6656fccff84ef069b18c2a6a959cd4df5')
 
 prepare() {
     ar x "${pkgname}-${pkgver}.deb"
